@@ -824,7 +824,17 @@
 
     <script>
       const players = Array.from(document.querySelectorAll("video"));
+      const useMp4First = /\b(?:Chrome|Chromium)\/\d+/.test(navigator.userAgent);
       players.forEach((player) => {
+        if (player.closest(".archive")) player.preload = "none";
+        if (useMp4First) {
+          const hls = player.querySelector('source[type="application/vnd.apple.mpegurl"]');
+          const mp4 = player.querySelector('source[type="video/mp4"]');
+          if (hls && mp4) {
+            player.insertBefore(mp4, hls);
+            player.load();
+          }
+        }
         player.addEventListener("play", () => {
           players.forEach((other) => {
             if (other !== player) other.pause();
