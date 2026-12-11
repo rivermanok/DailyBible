@@ -132,6 +132,21 @@
         margin-top: 24px;
       }
 
+      .playback-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 18px;
+        margin: 0 0 12px;
+      }
+
+      .playback-links a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        color: var(--cream);
+        text-underline-offset: 4px;
+      }
+
       .archive-title {
         margin: 64px 0 24px;
         color: var(--gold);
@@ -190,12 +205,19 @@
 
     <main>
       <article class="featured" id="latest">
-        <div class="video-frame">
-          <video controls playsinline webkit-playsinline preload="metadata" poster="assets/posters/1-corinthians-2.png">
-            <source src="videos/2026-12-10/1-corinthians-2-hls/index.m3u8" type="application/vnd.apple.mpegurl" />
-            <source src="videos/2026-12-10/1-corinthians-2.mp4" type="video/mp4" />
-            你的浏览器暂不支持视频播放。
-          </video>
+        <div>
+          <div class="playback-links">
+            <a href="videos/2026-12-10/1-corinthians-2-mobile.mp4">轻量视频</a>
+            <a href="videos/2026-12-10/1-corinthians-2.mp4">高清 MP4</a>
+            <a href="videos/2026-12-10/1-corinthians-2.m4a">纯音频</a>
+          </div>
+          <div class="video-frame">
+            <video controls playsinline webkit-playsinline preload="none" poster="assets/posters/1-corinthians-2.png">
+              <source src="videos/2026-12-10/1-corinthians-2-hls/index.m3u8" type="application/vnd.apple.mpegurl" />
+              <source src="videos/2026-12-10/1-corinthians-2-mobile.mp4" type="video/mp4" />
+              你的浏览器暂不支持视频播放。
+            </video>
+          </div>
         </div>
         <div>
           <p class="date">2026 年 12 月 10 日</p>
@@ -204,7 +226,7 @@
           <ul class="tags">
             <li>和合本真人朗读</li><li>两段精读</li><li>全文朗读</li><li>奇异恩典歌诗</li>
           </ul>
-          <audio class="audio-player" controls preload="metadata">
+          <audio class="audio-player" controls preload="none">
             <source src="videos/2026-12-10/1-corinthians-2.m4a" type="audio/mp4" />
             你的浏览器暂不支持音频播放。
           </audio>
