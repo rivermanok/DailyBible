@@ -1,0 +1,78 @@
+{
+  "project": "DailyBible",
+  "date": "2026-12-12",
+  "book": "哥林多前书",
+  "chapter": 4,
+  "translation": "中文和合本（简体）",
+  "reading_plan": {
+    "memory": "帖撒罗尼迦前书 4:17–18",
+    "annual": "阿摩司书第 9 章、俄巴底亚书"
+  },
+  "scripture_audio": {
+    "provider": "WordProject",
+    "source_page": "https://wordproject.org/bibles/audio/02_chinese/b46.htm",
+    "scripture_page": "https://wordproject.org/bibles/gb/46/4.htm",
+    "source_url": "https://audio2.abiblica.org/bibles/app/audio/4/46/4.mp3",
+    "resolved_url": "https://www.wordproaudio.net/bibles/app/audio/4/46/4.mp3",
+    "voice": "真人男声",
+    "human_reading_duration_seconds": 188.421,
+    "same_source_as_previous": true,
+    "same_source_for_segments_and_full_reading": true
+  },
+  "narration": {
+    "engine": "Qwen3-TTS-1.7B-Base-MLX-4bit",
+    "voice": "CC0女声D-柔和讲解",
+    "style": "自然、稳重、柔和的普通话女声",
+    "usage": [
+      "分段标题",
+      "经文解释",
+      "全文朗读标题",
+      "祷告应用"
+    ],
+    "audio_join": "每句保留自然前后沿，25 ms 淡入淡出，0.22 秒句间停顿"
+  },
+  "composition": {
+    "width": 720,
+    "height": 1280,
+    "fps": 30,
+    "duration": 519.576,
+    "explanation_mode": "分段解释模式",
+    "sections": [
+      "1–5 节：作神家里的好管家",
+      "6–21 节：效法保罗的事奉"
+    ],
+    "subsections": [
+      "6–13 节：谦卑的服事",
+      "14–21 节：爱心的牧养"
+    ],
+    "background_art": {
+      "generator": "ImageGen",
+      "opening_and_first_section": "1cor4-steward.png",
+      "second_section": "1cor4-service.png",
+      "pastoral_care_subsection": "1cor4-care.png",
+      "full_reading": "1cor4-reading.png",
+      "prayer_and_closing_hymn": "1cor4-prayer.png"
+    },
+    "section_transition": "2.0 秒前停顿，1.2 秒后停顿，1.1 秒柔和淡入",
+    "opening": "以第一段读经的背景制作独立短封面。先念每日读经、精读和日期，随后在同景下方横排显示《奇异恩典》第一节歌词。",
+    "outro": "完整中文《奇异恩典》四节，哥林多前书 4:2 与滚动歌词同屏",
+    "background_music": {
+      "title": "奇异恩典（Amazing Grace）",
+      "tune": "NEW BRITAIN",
+      "arrangement": "中文人声演唱；片头第一节，片尾完整四节",
+      "vocal_source": "https://www.divinerevelations.info/china/resources/?dir=Music",
+      "vocal_filename": "奇异恩典 奇異恩典 Amazing Grace.mp3",
+      "rights": "传统赞美诗旋律为公版。录音沿用本系列中文版本，授权参见来源网站条款。",
+      "source_terms": "https://www.divinerevelations.info/terms/",
+      "mix": "片头只唱第一节，正文用同曲器乐伴奏并随语音降低，片尾祷告后完整演唱四节"
+    }
+  },
+  "delivery": {
+    "desktop_fallback": "H.264/AAC MP4",
+    "mobile_primary": "HLS",
+    "mobile_resolution": "540x960",
+    "hls_segment_seconds": 6,
+    "hls_video_profile": "H.264 Main Level 3.1",
+    "hls_audio": "AAC-LC 96 kbps"
+  }
+}

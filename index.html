@@ -207,27 +207,27 @@
       <article class="featured" id="latest">
         <div>
           <div class="playback-links">
-            <a href="videos/2026-12-11/1-corinthians-3-mobile.mp4">轻量视频</a>
-            <a href="videos/2026-12-11/1-corinthians-3.mp4">高清 MP4</a>
-            <a href="videos/2026-12-11/1-corinthians-3.m4a">纯音频</a>
+            <a href="videos/2026-12-12/1-corinthians-4-mobile.mp4">轻量视频</a>
+            <a href="videos/2026-12-12/1-corinthians-4.mp4">高清 MP4</a>
+            <a href="videos/2026-12-12/1-corinthians-4.m4a">纯音频</a>
           </div>
           <div class="video-frame">
-            <video controls playsinline webkit-playsinline preload="none" poster="assets/posters/1-corinthians-3.png">
-              <source src="videos/2026-12-11/1-corinthians-3-hls/index.m3u8" type="application/vnd.apple.mpegurl" />
-              <source src="videos/2026-12-11/1-corinthians-3-mobile.mp4" type="video/mp4" />
+            <video controls playsinline webkit-playsinline preload="none" data-segmented-playback poster="assets/posters/1-corinthians-4.png">
+              <source src="videos/2026-12-12/1-corinthians-4-hls/index.m3u8" type="application/vnd.apple.mpegurl" />
+              <source src="videos/2026-12-12/1-corinthians-4-mobile.mp4" type="video/mp4" />
               你的浏览器暂不支持视频播放。
             </video>
           </div>
         </div>
         <div>
-          <p class="date">2026 年 12 月 11 日</p>
-          <h2>哥林多前书<br />第三章</h2>
-          <p class="summary">保罗劝勉哥林多信徒放下纷争和夸口，并在耶稣基督这唯一的根基上谨慎建造。</p>
+          <p class="date">2026 年 12 月 12 日</p>
+          <h2>哥林多前书<br />第四章</h2>
+          <p class="summary">保罗教导信徒如何看待神的仆人，并劝勉教会效法他谦卑的服事和有爱心的牧养。</p>
           <ul class="tags">
-            <li>和合本真人朗读</li><li>四段精读</li><li>全文朗读</li><li>奇异恩典歌诗</li>
+            <li>和合本真人朗读</li><li>两段精读</li><li>全文朗读</li><li>奇异恩典歌诗</li>
           </ul>
           <audio class="audio-player" controls preload="none">
-            <source src="videos/2026-12-11/1-corinthians-3.m4a" type="audio/mp4" />
+            <source src="videos/2026-12-12/1-corinthians-4.m4a" type="audio/mp4" />
             你的浏览器暂不支持音频播放。
           </audio>
         </div>
@@ -235,6 +235,19 @@
 
       <h2 class="archive-title">往期视频</h2>
       <section class="archive" aria-label="往期视频">
+        <article class="card" id="1-corinthians-3-2026-12-11">
+          <video controls playsinline webkit-playsinline preload="none" poster="assets/posters/1-corinthians-3.png">
+            <source src="videos/2026-12-11/1-corinthians-3-hls/index.m3u8" type="application/vnd.apple.mpegurl" />
+            <source src="videos/2026-12-11/1-corinthians-3-mobile.mp4" type="video/mp4" />
+            <source src="videos/2026-12-11/1-corinthians-3.mp4" type="video/mp4" />
+          </video>
+          <div>
+            <p class="date">2026 年 12 月 11 日</p>
+            <h3>哥林多前书<br />第三章</h3>
+            <p>保罗劝勉哥林多信徒放下纷争和夸口，并在耶稣基督这唯一的根基上谨慎建造。</p>
+          </div>
+        </article>
+
         <article class="card" id="1-corinthians-2-2026-12-10">
           <video controls playsinline webkit-playsinline preload="none" poster="assets/posters/1-corinthians-2.png">
             <source src="videos/2026-12-10/1-corinthians-2-hls/index.m3u8" type="application/vnd.apple.mpegurl" />
@@ -881,17 +894,58 @@
 
     <footer>DailyBible · 经文解释与普通话配音</footer>
 
+    <script src="assets/vendor/hls-1.6.15.light.min.js"></script>
     <script>
       const players = Array.from(document.querySelectorAll("video"));
       const useMp4First = /\b(?:Chrome|Chromium)\/\d+/.test(navigator.userAgent);
+
+      function playSegments(player, playlist, fallbackUrl) {
+        let stream = new Hls({ enableWorker: false, maxBufferLength: 12, maxMaxBufferLength: 24 });
+        let startupTimer;
+        const clearStartupTimer = () => clearTimeout(startupTimer);
+
+        function switchToMp4() {
+          if (!stream) return;
+          clearStartupTimer();
+          const resumeAt = player.currentTime;
+          const shouldPlay = !player.paused;
+          const previousStream = stream;
+          stream = null;
+          previousStream.destroy();
+          if (resumeAt > 0) {
+            player.addEventListener("loadedmetadata", () => { player.currentTime = resumeAt; }, { once: true });
+          }
+          player.src = fallbackUrl;
+          if (shouldPlay) player.play().catch(() => {});
+        }
+
+        player.addEventListener("play", () => {
+          if (stream && player.currentTime === 0) {
+            clearStartupTimer();
+            startupTimer = setTimeout(switchToMp4, 18000);
+          }
+        });
+        player.addEventListener("playing", clearStartupTimer);
+        player.addEventListener("pause", clearStartupTimer);
+        stream.on(Hls.Events.ERROR, (_, error) => {
+          if (error.fatal) switchToMp4();
+        });
+        stream.loadSource(playlist);
+        stream.attachMedia(player);
+      }
+
       players.forEach((player) => {
         if (player.closest(".archive")) player.preload = "none";
         if (useMp4First) {
           const hls = player.querySelector('source[type="application/vnd.apple.mpegurl"]');
           const mp4 = player.querySelector('source[type="video/mp4"]');
           if (hls && mp4) {
-            player.insertBefore(mp4, hls);
-            player.load();
+            if (player.hasAttribute("data-segmented-playback") && window.Hls?.isSupported()) {
+              playSegments(player, hls.src, mp4.src);
+            } else {
+              player.insertBefore(mp4, hls);
+              player.load();
+            }
           }
         }
         player.addEventListener("play", () => {
